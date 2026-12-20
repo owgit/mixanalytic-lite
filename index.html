@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>Mixanalytic Lite · Stereo analyzer</title>
+  <link rel="stylesheet" href="style.css" />
+  <main>
+    <header>
+      <h1>
+        <svg viewBox="0 0 42 36" aria-hidden="true">
+          <path
+            d="M3 16v5m7-12v19M17 3v30m7-21v12m7-17v22m7-14v6"
+            stroke="currentColor"
+            stroke-width="4"
+            stroke-linecap="round"
+          /></svg
+        >Mixanalytic <small>Lite</small>
+      </h1>
+      <div>
+        <button id="demo">Load demo</button>
+        <button id="openFile">Open audio ↗</button
+        ><input id="file" type="file" accept="audio/*" hidden />
+      </div>
+    </header>
+    <p id="status" role="status"></p>
+    <section>
+      <div class="row">
+        <div class="track">
+          <button id="play" aria-label="Play" title="Play">▶</button>
+          <div>
+            <strong id="name"></strong>
+            <p id="details"></p>
+          </div>
+        </div>
+        <output id="time"></output>
+      </div>
+      <canvas id="wave" aria-hidden="true"></canvas>
+      <label
+        >Analysis range
+        <select id="range">
+          <option value="0">Full track</option>
+          <option value="4">4 seconds</option>
+        </select></label
+      >
+      <input
+        aria-label="Start of analysis range"
+        type="range"
+        id="start"
+        min="0"
+        step="0.1"
+        value="0"
+        disabled
+      />
+    </section>
+    <div class="metrics"></div>
+    <section>
+      <div class="row">
+        <h2>Stereo spectrum</h2>
+        <div class="legend"><span>Mid</span><span>Side</span></div>
+      </div>
+      <canvas
+        id="chart"
+        tabindex="0"
+        role="img"
+        aria-describedby="inspect"
+        aria-label="Mid and side spectra, relative to the strongest band. Inspect with left and right arrows"
+      ></canvas>
+      <div class="row notes">
+        <span>Relative level · dB</span
+        ><output id="inspect">Move over the bars to inspect a band</output>
+      </div>
+    </section>
+    <footer>
+      Audio stays on this device
+      <a
+        href="https://mixanalytic.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Explore Mixanalytic ↗</a
+      >
+    </footer>
+  </main>
+  <script src="analysis.js"></script>
+  <script src="ui.js"></script>
+</html>
